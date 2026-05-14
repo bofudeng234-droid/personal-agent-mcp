@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buff OPC Agent Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Personal MCP Work Agent / OPC Vertical Demo</p>
+          <h1>Buff OPC Agent</h1>
+          <p class="lede">
+            说出一个业务想法、贴一个抖音主页，Agent 会把客户画像、账号信号和长期视频工作流一起整理出来。
+          </p>
+        </div>
+        <div class="status-strip" aria-label="系统状态">
+          <span>Qwen3 30B Local</span>
+          <span>语音输入</span>
+          <span>长期迭代</span>
+          <span>OPC Workflow</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="OPC Agent 对话工作台">
+        <section class="chat-panel">
+          <div class="panel-heading">
+            <h2>Agent 对话</h2>
+            <button type="button" id="sampleButton" class="ghost-button">填入演示</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+          <div class="signal-bar">
+            <label class="upload-button">
+              <input id="imageInput" type="file" accept="image/*" multiple />
+              上传账号截图
+            </label>
+            <button type="button" id="voiceButton" class="ghost-button">开始语音</button>
+            <button type="button" id="generateButton" class="ghost-button">生成长期方案</button>
+          </div>
+
+          <form id="chatForm" class="composer">
+            <textarea
+              id="messageInput"
+              rows="3"
+              placeholder="可以直接说或输入：我的业务想法是...；抖音主页是...；目标客户是...；现在账号的问题是..."
+            ></textarea>
+            <button class="primary-button" type="submit">发送</button>
+          </form>
+
+          <details class="llm-settings">
+            <summary>本地 LLM / VLM 接入设置</summary>
+            <div class="settings-grid">
+              <label>
+                <span>OpenAI-compatible Endpoint</span>
+                <input id="llmEndpoint" value="http://localhost:11434/v1/chat/completions" />
+              </label>
+              <label>
+                <span>本地模型</span>
+                <input id="llmModel" value="qwen3:30b" />
+              </label>
+            </div>
+            <p>
+              这里先作为本地模型入口预留。若浏览器被 CORS 限制，下一步会接一个本地 Node API
+              代理；账号截图会作为 VLM 输入信号预留。
+            </p>
+          </details>
+        </section>
+
+        <section class="output-panel" aria-live="polite">
+          <div class="panel-heading">
+            <h2>客户重点</h2>
+            <button type="button" id="copyButton" class="ghost-button">复制结果</button>
+          </div>
+
+          <div id="signalSummary" class="signal-summary" aria-label="客户信号摘要">
+            <article>
+              <span>客户对象</span>
+              <strong id="summaryTarget">等待输入</strong>
+            </article>
+            <article>
+              <span>业务想法</span>
+              <strong id="summaryIdea">等待输入</strong>
+            </article>
+            <article>
+              <span>抖音信号</span>
+              <strong id="summaryDouyin">等待链接或截图</strong>
+            </article>
+            <article>
+              <span>长期目标</span>
+              <strong id="summaryGoal">获客线索</strong>
+            </article>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <p>开始对话后，这里会像 Claude cowork 一样沉淀客户重点、账号诊断、内容系统和长期迭代计划。</p>
+          </div>
+
+          <div id="result" class="result" hidden></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@personal-agent/schemas": ["packages/schemas/src/index.ts"],
+      "@personal-agent/memory": ["packages/memory/src/index.ts"],
+      "@personal-agent/llm": ["packages/llm/src/index.ts"]
+    }
+  }
+}
